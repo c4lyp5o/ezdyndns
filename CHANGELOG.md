@@ -12,6 +12,8 @@ up `db/ezdyndns.db` before upgrading.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-06
+
 ### Fixed
 - **The public-IP check survives a bad night.** It now asks six services across four operators
   (`ipinfo`, `ifconfig.me`, `icanhazip`, `ip.sb`, `checkip.amazonaws.com`, `ident.me`) instead of
@@ -27,6 +29,7 @@ up `db/ezdyndns.db` before upgrading.
 ### Changed
 - `compose.yml` gives the container its own resolvers (1.1.1.1, 1.0.0.1) so lookups don't pass
   through the ISP DNS filter that rewrites filtered names to a redirect host.
+- Dependencies updated to their latest releases, with Biome 2.6.10 as the linter.
 
 ## [1.1.0] - 2026-11-22
 
