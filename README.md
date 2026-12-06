@@ -15,8 +15,8 @@ concept on the ez stack.
   fragments (`backend/routes/partials.js`), `app.js` for htmx glue, and `ui.js` (ES module)
   for Motion feedback and a lazily loaded three.js view of the IP → record links
 - Third-party files are vendored into `frontend/public/vendor/` by `scripts/vendor-frontend.sh`
-  (pinned versions; three/motion tree-shaken with `bun build`). The Traefik CSP is
-  `script-src 'self'; font-src 'self'`, so nothing loads from a CDN. JS is gzipped in-process.
+  (pinned versions; three/motion tree-shaken with `bun build`). Nothing loads from a CDN,
+  so a strict proxy CSP (`script-src 'self'; font-src 'self'`) works. JS is gzipped in-process.
 - deadslog logging, Biome lint
 
 ## Providers
@@ -99,22 +99,32 @@ Never point a local run at the `data/` a running container uses: set `EZDYNDNS_D
 
 CI is two workflows, the same in every ez repo. `test.yml` (lint, tests, build, and the Docker image built, booted and checked healthy) runs on pull requests. `publish.yml` runs `test.yml` first, then publishes the image: `:development` on every push to `development`, `:latest` and `:<version>` on every push to `master`, and a GitHub Release on an optional `vX.Y.Z` tag; see [DEVELOPER.md](DEVELOPER.md#branches-and-releases). The test job also checks that every vendored file the page loads is committed.
 
-## Deploy (Docker)
-```bash
-# GHCR packages are private by default; log in once with a token that has read:packages
-gh auth token | docker login ghcr.io -u <github-user> --password-stdin
-docker compose pull
-docker compose up -d --no-build
-```
-`compose.yml` runs `ghcr.io/c4lyp5o/ezdyndns:${EZDYNDNS_VERSION:-1.1.1}`; set `EZDYNDNS_VERSION` to
-deploy another release. To run a local build instead:
-`EZDYNDNS_IMAGE=ezdyndns-local docker compose up -d --build`. Back up `data/ezdyndns.sqlite` before an
-upgrade: migrations run on first boot and only move forward.
-The compose file expects an external `traefik_default` network and a
-`traefik.http.routers.ezdyndns.rule=Host(...)` host. Set `EZDYNDNS_HOSTNAME`
-(and `EZDYNDNS_HOST=0.0.0.0`) in the environment or a `.env` beside the
-compose file. `db/` and `logs/` are bind-mounted, so the state survives
-rebuilds — the container must run as a uid that can write those directories.
+## Run with Docker Compose
+
+1. Copy the example compose file and the settings file:
+
+   ```bash
+   cp compose.example.yml compose.yml
+   cp backend/.env.example .env
+   ```
+
+2. Fill in `.env`: `EZDYNDNS_ENCRYPTION_KEY` and `EZDYNDNS_TOKEN`.
+3. Start it:
+
+   ```bash
+   docker compose up -d
+   ```
+
+You should see ezdyndns at http://localhost:5070. Its data lives in `./ezdyndns-data`; back that folder up.
+
+Back up `ezdyndns-data/ezdyndns.sqlite` before an upgrade: migrations run on first boot and only move forward.
+
+## Run behind a reverse proxy
+
+ezdyndns works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5070 of the container.
+
+- **HTTPS**: serve the dashboard over HTTPS. It sends your token.
+- **Client IP**: nothing to set. ezdyndns does not use the client address.
 
 ## How it works
 - One loop ticks at the shortest active interval. Each tick asks all six IP sources at once

@@ -1,6 +1,6 @@
-// ezdyndns dashboard glue — an external file because traefik's
-// enhanced-security middleware sets `script-src 'self'`, which blocks inline
-// <script> and inline on* handlers. Motion and the 3D view live in ui.js.
+// ezdyndns dashboard glue — an external file so a strict proxy CSP
+// (`script-src 'self'`, which blocks inline <script> and inline on* handlers)
+// still works. Motion and the 3D view live in ui.js.
 const getToken = () => sessionStorage.getItem("ezdyndns_token");
 const dialog = document.getElementById("dialog");
 

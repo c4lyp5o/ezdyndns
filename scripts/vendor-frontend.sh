@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Vendors the frontend's third-party files into frontend/public/vendor/.
-# The Traefik CSP is `script-src 'self'; font-src 'self'`, so nothing may load
-# from a CDN. Versions are pinned; bump them here and re-run. The output is
+# Nothing may load from a CDN, so a strict proxy CSP (`script-src 'self';
+# font-src 'self'`) works. Versions are pinned; bump them here and re-run. The output is
 # committed so a fresh clone / docker build works without network access.
 #
 # three and motion are tree-shaken to the symbols the dashboard imports

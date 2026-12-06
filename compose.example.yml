@@ -1,0 +1,20 @@
+# ezdyndns with Docker Compose. Copy this file, fill in .env, then start it:
+#
+#   cp compose.example.yml compose.yml
+#   cp backend/.env.example .env    (then fill it in)
+#   docker compose up -d
+#
+# It works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load
+# balancer) or none: point the proxy at port 5070. README, "Run behind a
+# reverse proxy", covers HTTPS and client IPs.
+services:
+  ezdyndns:
+    image: ghcr.io/c4lyp5o/ezdyndns:latest
+    restart: unless-stopped
+    ports:
+      - "5070:5070"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./ezdyndns-data:/data

@@ -1,5 +1,5 @@
-/* ezdyndns — data-terminal style (dark). Fonts are self-hosted: the Traefik
-   CSP is font-src 'self'. Every figure (IPs, hostnames, times, counts) is in
+/* ezdyndns — data-terminal style (dark). Fonts are self-hosted, so a
+   strict font-src 'self' CSP works. Every figure (IPs, hostnames, times, counts) is in
    IBM Plex Mono so digits stack; running text is Public Sans. */
 
 @font-face { font-family: "Public Sans"; font-weight: 400; font-display: swap; src: url("/vendor/fonts/public-sans-latin-400-normal.woff2") format("woff2"); }
