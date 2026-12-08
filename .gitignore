@@ -16,3 +16,7 @@ db/*.db-wal
 
 # runtime state (DATA_DIR default when run from source)
 /data/
+
+# local Docker Compose deployment (from compose.example.yml)
+compose.yml
+ezdyndns-data/
