@@ -12,6 +12,8 @@ up `db/ezdyndns.db` before upgrading.
 
 ## [Unreleased]
 
+## [1.1.3] - 2027-01-01
+
 ### Changed
 - Dependencies updated.
 
